@@ -1,0 +1,230 @@
+{
+  "COLUMNS": [
+    {
+      "key": "now",
+      "label": "Now",
+      "rationale": "Blocking the v2.4 release or actively losing user data."
+    },
+    {
+      "key": "next",
+      "label": "Next",
+      "rationale": "High-leverage and well-scoped — start the moment Now clears."
+    },
+    {
+      "key": "later",
+      "label": "Later",
+      "rationale": "Real, but can ride to a future cycle without anyone noticing."
+    },
+    {
+      "key": "cut",
+      "label": "Cut",
+      "rationale": "Not this quarter — close, dedupe, or push back to the requester."
+    }
+  ],
+  "EST_PTS": {
+    "S": 1,
+    "M": 2,
+    "L": 3
+  },
+  "INITIAL": [
+    {
+      "id": "BIR-241",
+      "title": "Fix sync conflict toast firing twice on reconnect",
+      "tag": "bug",
+      "est": "M",
+      "owner": "AK",
+      "col": "now"
+    },
+    {
+      "id": "BIR-238",
+      "title": "Comments lost when editing offline then reloading",
+      "tag": "bug",
+      "est": "L",
+      "owner": "JM",
+      "col": "now"
+    },
+    {
+      "id": "BIR-252",
+      "title": "Billing webhook 500s on annual → monthly downgrade",
+      "tag": "bug",
+      "est": "M",
+      "owner": "RS",
+      "col": "now"
+    },
+    {
+      "id": "BIR-219",
+      "title": "Migrate workspace permissions to new ACL table",
+      "tag": "debt",
+      "est": "L",
+      "owner": "AK",
+      "col": "now"
+    },
+    {
+      "id": "BIR-260",
+      "title": "SSO login loop on Safari 17 with strict cookies",
+      "tag": "bug",
+      "est": "S",
+      "owner": "TN",
+      "col": "now"
+    },
+    {
+      "id": "BIR-244",
+      "title": "Inline @-mention picker in doc comments",
+      "tag": "feat",
+      "est": "M",
+      "owner": "JM",
+      "col": "next"
+    },
+    {
+      "id": "BIR-231",
+      "title": "Bulk-archive completed projects from the sidebar",
+      "tag": "feat",
+      "est": "S",
+      "owner": "EL",
+      "col": "next"
+    },
+    {
+      "id": "BIR-247",
+      "title": "Activity feed: collapse repeated edit events",
+      "tag": "feat",
+      "est": "M",
+      "owner": "TN",
+      "col": "next"
+    },
+    {
+      "id": "BIR-228",
+      "title": "Notification preferences per project",
+      "tag": "feat",
+      "est": "L",
+      "owner": "EL",
+      "col": "next"
+    },
+    {
+      "id": "BIR-255",
+      "title": "Keyboard shortcut cheat-sheet overlay (⌘/)",
+      "tag": "feat",
+      "est": "S",
+      "owner": "RS",
+      "col": "next"
+    },
+    {
+      "id": "BIR-236",
+      "title": "Empty-state illustrations for new workspaces",
+      "tag": "chore",
+      "est": "S",
+      "owner": "EL",
+      "col": "next"
+    },
+    {
+      "id": "BIR-249",
+      "title": "Audit log export to CSV for admins",
+      "tag": "feat",
+      "est": "M",
+      "owner": "AK",
+      "col": "next"
+    },
+    {
+      "id": "BIR-213",
+      "title": "Dark mode pass on settings + billing pages",
+      "tag": "chore",
+      "est": "M",
+      "owner": "EL",
+      "col": "later"
+    },
+    {
+      "id": "BIR-258",
+      "title": "Slack integration: post on milestone close",
+      "tag": "feat",
+      "est": "M",
+      "owner": "RS",
+      "col": "later"
+    },
+    {
+      "id": "BIR-221",
+      "title": "Replace moment.js with date-fns across web",
+      "tag": "debt",
+      "est": "L",
+      "owner": "TN",
+      "col": "later"
+    },
+    {
+      "id": "BIR-263",
+      "title": "Drag-to-reorder columns on the board view",
+      "tag": "feat",
+      "est": "M",
+      "owner": "JM",
+      "col": "later"
+    },
+    {
+      "id": "BIR-209",
+      "title": "Upgrade Postgres minor + reindex search vectors",
+      "tag": "chore",
+      "est": "M",
+      "owner": "AK",
+      "col": "later"
+    },
+    {
+      "id": "BIR-251",
+      "title": "Per-doc read receipts in the share dialog",
+      "tag": "feat",
+      "est": "L",
+      "owner": "JM",
+      "col": "later"
+    },
+    {
+      "id": "BIR-240",
+      "title": "Onboarding checklist resurfaces after dismissal",
+      "tag": "bug",
+      "est": "S",
+      "owner": "TN",
+      "col": "later"
+    },
+    {
+      "id": "BIR-265",
+      "title": "Add request-id to client error reports",
+      "tag": "debt",
+      "est": "S",
+      "owner": "RS",
+      "col": "later"
+    },
+    {
+      "id": "BIR-198",
+      "title": "Custom emoji reactions on comments",
+      "tag": "feat",
+      "est": "M",
+      "owner": "EL",
+      "col": "cut"
+    },
+    {
+      "id": "BIR-204",
+      "title": "Native Windows desktop wrapper",
+      "tag": "feat",
+      "est": "L",
+      "owner": "TN",
+      "col": "cut"
+    },
+    {
+      "id": "BIR-217",
+      "title": "AI summary of long comment threads",
+      "tag": "feat",
+      "est": "L",
+      "owner": "JM",
+      "col": "cut"
+    },
+    {
+      "id": "BIR-233",
+      "title": "Public roadmap page with voting",
+      "tag": "feat",
+      "est": "L",
+      "owner": "RS",
+      "col": "cut"
+    }
+  ],
+  "OWNER_CLASS": {
+    "AK": "o1",
+    "JM": "o2",
+    "RS": "o3",
+    "TN": "o4",
+    "EL": "o1"
+  }
+}

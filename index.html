@@ -1,0 +1,38 @@
+<!-- Copyright 2026 Anthropic PBC · SPDX-License-Identifier: Apache-2.0 -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Acme — Cycle 14 triage</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <script type="module" src="./js/main.mjs"></script>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="eyebrow">Acme / editor / triage</div>
+        <h1>Cycle 14 triage</h1>
+        <p class="sub">
+          Twenty-four open Linear tickets, pre-sorted into a best guess. Drag
+          them across Now / Next / Later / Cut until the cut feels right, then
+          copy the result back into the planning doc as markdown.
+        </p>
+        <div class="hintline">
+          drag tickets between columns &nbsp;·&nbsp; click a tag to filter
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <div class="summary" id="summary"></div>
+        <div class="spacer"></div>
+        <button class="filter-active" id="filterBadge"></button>
+        <button class="ghost" id="resetBtn">Reset</button>
+        <button class="primary" id="copyBtn">Copy as markdown</button>
+      </div>
+
+      <div class="board" id="board"></div>
+    </div>
+  </body>
+</html>
