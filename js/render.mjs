@@ -12,37 +12,23 @@ function escapeHtml(value) {
 
 function cardTemplate(ticket, activeFilter, ownerClasses) {
   const dim = activeFilter && ticket.tag !== activeFilter ? " dim" : "";
-  return (
-    '<article class="ticket' +
-    dim +
-    '" draggable="true" data-id="' +
-    escapeHtml(ticket.id) +
-    '">' +
-    '<div class="ticket-top">' +
-    '<span class="tid">' +
-    escapeHtml(ticket.id) +
-    "</span>" +
-    '<button type="button" class="tag tag-' +
-    escapeHtml(ticket.tag) +
-    '" data-tag="' +
-    escapeHtml(ticket.tag) +
-    '">' +
-    escapeHtml(ticket.tag) +
-    "</button>" +
-    '<span class="est">' +
-    escapeHtml(ticket.est) +
-    "</span>" +
-    "</div>" +
-    '<div class="ttitle">' +
-    escapeHtml(ticket.title) +
-    "</div>" +
-    '<div class="ticket-bot"><span class="owner ' +
-    escapeHtml(ownerClasses[ticket.owner] || "o1") +
-    '">' +
-    escapeHtml(ticket.owner) +
-    "</span></div>" +
-    "</article>"
-  );
+  return `
+    <article class="ticket${dim}" draggable="true" data-id="${escapeHtml(ticket.id)}">
+      <div class="ticket-top">
+        <span class="tid">${escapeHtml(ticket.id)}</span>
+        <button
+          type="button"
+          class="tag tag-${escapeHtml(ticket.tag)}"
+          data-tag="${escapeHtml(ticket.tag)}"
+        >${escapeHtml(ticket.tag)}</button>
+        <span class="est">${escapeHtml(ticket.est)}</span>
+      </div>
+      <div class="ttitle">${escapeHtml(ticket.title)}</div>
+      <div class="ticket-bot">
+        <span class="owner ${escapeHtml(ownerClasses[ticket.owner] || "o1")}">${escapeHtml(ticket.owner)}</span>
+      </div>
+    </article>
+  `;
 }
 
 function columnTemplate(
@@ -58,29 +44,23 @@ function columnTemplate(
   const points = columnTickets.reduce(function (total, ticket) {
     return total + (estimates[ticket.est] || 0);
   }, 0);
-  return (
-    '<section class="col" data-col="' +
-    escapeHtml(column.key) +
-    '">' +
-    '<div class="col-head"><h2>' +
-    escapeHtml(column.label) +
-    '</h2><span class="count">' +
-    columnTickets.length +
-    "</span></div>" +
-    '<div class="col-body">' +
-    columnTickets
-      .map(function (ticket) {
-        return cardTemplate(ticket, activeFilter, ownerClasses);
-      })
-      .join("") +
-    "</div>" +
-    '<div class="col-foot">estimate <b>' +
-    points +
-    " pt" +
-    (points === 1 ? "" : "s") +
-    "</b></div>" +
-    "</section>"
-  );
+  const cards = columnTickets
+    .map(function (ticket) {
+      return cardTemplate(ticket, activeFilter, ownerClasses);
+    })
+    .join("");
+  const pointLabel = points === 1 ? "pt" : "pts";
+
+  return `
+    <section class="col" data-col="${escapeHtml(column.key)}">
+      <div class="col-head">
+        <h2>${escapeHtml(column.label)}</h2>
+        <span class="count">${columnTickets.length}</span>
+      </div>
+      <div class="col-body">${cards}</div>
+      <div class="col-foot">estimate <b>${points} ${pointLabel}</b></div>
+    </section>
+  `;
 }
 
 export function renderBoard(
@@ -109,12 +89,7 @@ export function renderBoard(
       .join(""),
     summaryHtml: columns
       .map(function (column) {
-        return (
-          "<b>" +
-          (counts[column.key] || 0) +
-          "</b>&nbsp;" +
-          escapeHtml(column.key)
-        );
+        return `<b>${counts[column.key] || 0}</b>&nbsp;${escapeHtml(column.key)}`;
       })
       .join('<span class="dot">·</span>'),
   };
