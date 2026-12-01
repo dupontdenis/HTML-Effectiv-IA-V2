@@ -1,38 +1,38 @@
-# Cycle 14 Triage Board
+# Tableau de triage — Cycle 14
 
-## Origin and purpose
+## Origine et objectif
 
-The starting code for this project comes from [HTML Effectiveness: Editor Triage Board](https://thariqs.github.io/html-effectiveness/18-editor-triage-board.html).
+Le code de départ de ce projet vient de [HTML Effectiveness: Editor Triage Board](https://thariqs.github.io/html-effectiveness/18-editor-triage-board.html).
 
-This project is a **proposition of refactoring** for learning. It separates the page structure, styles, data, and JavaScript responsibilities into different files and folders. The goal is to make the code easier to explore and discuss with students, not to change the idea of the original board.
+Ce projet est une **proposition de refactorisation** à des fins pédagogiques. Il sépare la structure de la page, les styles, les données et les responsabilités JavaScript dans différents fichiers et dossiers. L'objectif est de rendre le code plus facile à explorer et à étudier avec les élèves, et non de changer le principe du tableau d'origine.
 
-## How the app works
+## Fonctionnement de l'application
 
-The board is built from data. [data/data.json](./data/data.json) contains the columns, ticket estimates, owner styles, and initial tickets. Each ticket has an identifier, title, tag, estimate, owner, and column key.
+Le tableau est généré à partir de données. Le fichier [data/data.json](./data/data.json) contient les colonnes, les estimations des tickets, les styles associés aux responsables et les tickets initiaux. Chaque ticket possède un identifiant, un titre, une étiquette, une estimation, un responsable et la clé de sa colonne.
 
-When [js/main.mjs](./js/main.mjs) starts, it loads the JSON file and copies the initial tickets into a live `tickets` array. It then calls `render()`.
+Au démarrage de [js/main.mjs](./js/main.mjs), l'application charge le fichier JSON et copie les tickets initiaux dans le tableau `tickets`, qui contient l'état courant. Elle appelle ensuite `render()`.
 
-The `render()` function asks `renderBoard()` in [js/render.mjs](./js/render.mjs) to create the board HTML. The renderer loops over the columns and tickets, creates a card for each ticket in the appropriate column, and calculates the counts and estimates. `render()` places the generated HTML into the page. Whenever an interaction changes the board or its view, the app calls `render()` again to update the display.
+La fonction `render()` demande à `renderBoard()`, dans [js/render.mjs](./js/render.mjs), de générer le HTML du tableau. Le moteur de rendu parcourt les colonnes et les tickets, crée une carte pour chaque ticket dans la colonne correspondante, puis calcule les nombres de tickets et les estimations. `render()` insère le HTML généré dans la page. Lorsqu'une interaction modifie le tableau ou son affichage, l'application rappelle `render()` pour mettre à jour la page.
 
-The main data flow is:
+Le flux principal des données est le suivant :
 
-1. Load initial data from JSON.
-2. Keep the current ticket positions in the `tickets` array.
-3. Generate the board HTML from the current data and filter state.
-4. Insert that HTML into the page.
-5. On an interaction, update the relevant state and render again.
+1. Charger les données initiales depuis le fichier JSON.
+2. Conserver la position actuelle des tickets dans le tableau `tickets`.
+3. Générer le HTML du tableau à partir des données et du filtre actif.
+4. Insérer ce HTML dans la page.
+5. Lors d'une interaction, mettre à jour l'état concerné et relancer le rendu.
 
-## Rendering: loops, `map`, `join`, and template literals
+## Rendu : boucles, `map`, `join` et chaînes interpolées
 
-The rendering code uses template literals to make HTML easier to read:
+Le code de rendu utilise des chaînes de gabarit (template literals) pour rendre le HTML plus lisible :
 
 ```js
 return `<div class="ttitle">${escapeHtml(ticket.title)}</div>`;
 ```
 
-Expressions inside `${...}` are evaluated and inserted into the string. Dynamic text is passed through `escapeHtml()` from [js/utils.mjs](./js/utils.mjs) before it is inserted into HTML.
+Les expressions placées dans `${...}` sont évaluées puis insérées dans la chaîne. Avant d'être ajouté au HTML, le texte dynamique est traité par `escapeHtml()` dans [js/utils.mjs](./js/utils.mjs).
 
-The renderer uses `map()` to turn each column or ticket into an HTML string. `join("")` combines those strings without adding a separator:
+Le moteur de rendu utilise `map()` pour convertir chaque colonne ou ticket en chaîne HTML. `join("")` rassemble ensuite ces chaînes sans ajouter de séparateur :
 
 ```js
 const cards = columnTickets
@@ -40,42 +40,42 @@ const cards = columnTickets
   .join("");
 ```
 
-In other words, `map()` creates one result for every item, and `join()` combines the results into one string that can be inserted into the page.
+Autrement dit, `map()` crée un résultat pour chaque élément et `join()` rassemble ces résultats dans une seule chaîne, qui peut ensuite être insérée dans la page.
 
-## Filtering tickets
+## Filtrer les tickets
 
-Click a ticket's tag to filter by that tag. The click handler stores the selected tag in `activeFilter` and calls `render()`. Clicking the same tag again clears the filter.
+Cliquez sur l'étiquette d'un ticket pour filtrer les tickets par cette étiquette. Le gestionnaire de clic enregistre l'étiquette sélectionnée dans `activeFilter` et appelle `render()`. Un nouveau clic sur la même étiquette désactive le filtre.
 
-The filter changes the **view state**, not the ticket data. Tickets that do not match are still shown, but are dimmed. The filter badge in the toolbar also clears the active filter when clicked.
+Le filtre modifie **l'état de l'affichage**, pas les données des tickets. Les tickets qui ne correspondent pas au filtre restent visibles, mais sont estompés. Cliquer sur l'indicateur de filtre dans la barre d'outils désactive également le filtre actif.
 
-## Dragging tickets between columns
+## Déplacer des tickets entre les colonnes
 
-Drag a ticket card and drop it onto another column:
+Faites glisser une carte de ticket, puis déposez-la dans une autre colonne :
 
-1. On `dragstart`, the app reads the ticket ID from the card and stores it in `dragId`.
-2. While dragging over a column, the app allows the drop and adds a visual highlight.
-3. On `drop`, the app finds the ticket in `tickets` and changes its `col` value to the destination column's key.
-4. The app calls `render()` so the ticket appears in its new column and the counts and estimates are recalculated.
-5. On `dragend`, temporary drag styling is removed.
+1. Au début du glisser (`dragstart`), l'application lit l'identifiant du ticket sur la carte et le stocke dans `dragId`.
+2. Lorsque la carte survole une colonne, l'application autorise le dépôt et met la colonne en évidence.
+3. Au dépôt (`drop`), l'application retrouve le ticket dans `tickets` et remplace sa valeur `col` par la clé de la colonne de destination.
+4. L'application appelle `render()` : le ticket apparaît dans sa nouvelle colonne et les nombres de tickets ainsi que les estimations sont recalculés.
+5. À la fin du glisser (`dragend`), les styles temporaires liés au déplacement sont retirés.
 
-Unlike filtering, dragging **changes the ticket data in memory**. The change is not saved to a server or file, so reloading the page restores the original arrangement.
+Contrairement au filtrage, le déplacement **modifie les données des tickets en mémoire**. Cette modification n'est enregistrée ni sur un serveur ni dans un fichier. Recharger la page rétablit donc la disposition initiale.
 
-## Other controls
+## Autres commandes
 
-- **Reset** copies the initial tickets back into the live array, clears the filter, and renders the initial board again.
-- **Copy as markdown** uses `buildMarkdown()` in [js/utils.mjs](./js/utils.mjs) to create a Markdown summary from the current ticket positions, then copies it to the clipboard.
+- **Reset** recopie les tickets initiaux dans le tableau courant, désactive le filtre et affiche de nouveau le tableau initial.
+- **Copy as markdown** utilise `buildMarkdown()` dans [js/utils.mjs](./js/utils.mjs) pour créer un résumé Markdown à partir de la position actuelle des tickets, puis le copie dans le presse-papiers.
 
-## Project structure
+## Organisation du projet
 
 ```text
-index.html       Page structure and links to the assets
-css/style.css    Visual styles and responsive layout
-data/data.json   Board configuration and initial ticket data
-js/main.mjs      Data loading, interactions, state, and page updates
-js/render.mjs    Functions that turn board data into HTML
-js/utils.mjs     Shared HTML escaping and Markdown export helpers
+index.html       Structure de la page et liens vers les ressources
+css/style.css    Styles visuels et mise en page adaptative
+data/data.json   Configuration du tableau et données initiales des tickets
+js/main.mjs      Chargement des données, interactions, état et mises à jour de la page
+js/render.mjs    Fonctions qui transforment les données du tableau en HTML
+js/utils.mjs     Fonctions partagées pour l'échappement HTML et l'export Markdown
 ```
 
-## Run locally
+## Lancer le projet en local
 
-Because the app loads JSON with `fetch()` and uses JavaScript modules, open it through a local web server rather than directly as a `file://` page. For example, use the VS Code Live Server extension and open `index.html`.
+Comme l'application charge le fichier JSON avec `fetch()` et utilise des modules JavaScript, ouvrez-la depuis un serveur web local plutôt que directement avec une URL `file://`. Par exemple, utilisez l'extension Live Server de VS Code et ouvrez `index.html`.
