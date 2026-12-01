@@ -4,7 +4,7 @@
 
 Le code de départ de ce projet vient de [HTML Effectiveness: Editor Triage Board](https://thariqs.github.io/html-effectiveness/18-editor-triage-board.html).
 
-Ce projet est une **proposition de refactorisation** à des fins pédagogiques. Il sépare la structure de la page, les styles, les données et les responsabilités JavaScript dans différents fichiers et dossiers. L'objectif est de rendre le code plus facile à explorer et à étudier avec les élèves, et non de changer le principe du tableau d'origine.
+Ce projet est une **proposition de refactorisation** à des fins pédagogiques. Il sépare la structure de la page, les styles, les données et les responsabilités JavaScript dans différents fichiers et dossiers. L'objectif est de rendre le code plus facile à explorer et à étudier, et non de changer le principe du tableau d'origine.
 
 ## Fonctionnement de l'application
 
@@ -64,6 +64,10 @@ Contrairement au filtrage, le déplacement **modifie les données des tickets en
 
 - **Reset** recopie les tickets initiaux dans le tableau courant, désactive le filtre et affiche de nouveau le tableau initial.
 - **Copy as markdown** utilise `buildMarkdown()` dans [js/utils.mjs](./js/utils.mjs) pour créer un résumé Markdown à partir de la position actuelle des tickets, puis le copie dans le presse-papiers.
+
+## Styles et mise en page
+
+Le projet n'utilise pas Bootstrap : la mise en page est réalisée avec du CSS natif dans [css/style.css](./css/style.css). CSS Grid organise les colonnes du tableau en grille, tandis que Flexbox aligne et répartit les éléments à l'intérieur de la barre d'outils, des colonnes et des cartes. Une règle responsive réduit la grille de quatre colonnes à deux lorsque la fenêtre fait au plus 920 pixels de large. Des propriétés personnalisées CSS (`--ivory`, `--slate`, etc.) centralisent aussi les couleurs et les polices pour faciliter leur réutilisation.
 
 ## Organisation du projet
 
