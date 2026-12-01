@@ -1,3 +1,15 @@
+export function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, function (character) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    }[character];
+  });
+}
+
 export function buildMarkdown(columns, tickets, estimates) {
   const lines = [];
   lines.push("# Acme — Cycle 14 triage");

@@ -1,14 +1,4 @@
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, function (character) {
-    return {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;",
-    }[character];
-  });
-}
+import { escapeHtml } from "./utils.mjs";
 
 function cardTemplate(ticket, activeFilter, ownerClasses) {
   const dim = activeFilter && ticket.tag !== activeFilter ? " dim" : "";
